@@ -3,6 +3,7 @@ package wo1261931780.stssm.junw.bbb016spring20230104.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import wo1261931780.stssm.junw.bbb016spring20230104.domain.Demo0104DomainUser;
 
@@ -16,13 +17,13 @@ import java.util.List;
 @Controller
 @Slf4j
 public class Demo0104Controller008 {
-	@RequestMapping("/toJumpPage")
+	@RequestMapping(value = "/toJumpPage", method = {RequestMethod.GET, RequestMethod.POST})
 	public String toJumpPage() {
 		log.debug("我是Demo0105Controller003中的toJumpPage方法");
 		return "index.jsp";
 	}
 
-	@RequestMapping("/toText")
+	@RequestMapping(value = "/toText", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String toText() {
 		log.debug("我是Demo0105Controller003中的toText方法");
@@ -30,7 +31,7 @@ public class Demo0104Controller008 {
 		return "toText返回了纯文本数据";
 	}
 
-	@RequestMapping("/toJsonPojo")
+	@RequestMapping(value = "/toJsonPojo", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public Demo0104DomainUser toJsonPojo() {
 		log.debug("我是Demo0105Controller003中的toJsonPojo方法");
@@ -44,7 +45,7 @@ public class Demo0104Controller008 {
 		// 这里的转换，其实就是pom中的json依赖完成的
 	}
 
-	@RequestMapping("/toJsonListPojo")
+	@RequestMapping(value = "/toJsonListPojo", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public List<Demo0104DomainUser> toJsonListPojo() {
 		log.debug("我是Demo0105Controller003中的toJsonListPojo方法");

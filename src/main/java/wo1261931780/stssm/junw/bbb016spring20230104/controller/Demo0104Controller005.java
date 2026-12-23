@@ -3,6 +3,7 @@ package wo1261931780.stssm.junw.bbb016spring20230104.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.util.HtmlUtils;
@@ -17,9 +18,9 @@ import java.util.List;
  */
 @Controller
 @Slf4j
-@RequestMapping("/Demo0104Controller005")
+@RequestMapping(value = "/Demo0104Controller005", method = {RequestMethod.GET, RequestMethod.POST})
 public class Demo0104Controller005 {
-	@RequestMapping("/getParams")
+	@RequestMapping(value = "/getParams", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getParams(@RequestParam("name") String demoName, @RequestParam("age") String demoAge, @RequestParam("address") String demoAddress) {
 		log.debug("我是Demo0104Controller005中的getParams方法");
@@ -31,7 +32,7 @@ public class Demo0104Controller005 {
 		return "getParams";
 	}
 
-	@RequestMapping("/getPojoParam")
+	@RequestMapping(value = "/getPojoParam", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getPojParams(Demo0104DomainUser demo0104DomainUser) {
 		log.debug("我是Demo0104Controller005中的getPojoParams方法");
@@ -41,7 +42,7 @@ public class Demo0104Controller005 {
 		return HtmlUtils.htmlEscape(demo0104DomainUser.toString());
 	}
 
-	@RequestMapping("/getHabits")
+	@RequestMapping(value = "/getHabits", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getHabits(String[] habits) {
 		log.debug("我是实体类中获取的兴趣列表：" + Arrays.toString(habits));
@@ -51,7 +52,7 @@ public class Demo0104Controller005 {
 		return "返回成功";
 	}
 
-	@RequestMapping("/getListHabits")
+	@RequestMapping(value = "/getListHabits", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getListHabits(@RequestParam List<String> listHabits) {
 		// 如果不添加RequestParam，会导致报错

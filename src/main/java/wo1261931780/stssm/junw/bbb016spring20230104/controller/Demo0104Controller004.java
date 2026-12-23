@@ -3,6 +3,7 @@ package wo1261931780.stssm.junw.bbb016spring20230104.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 
@@ -12,24 +13,24 @@ import org.springframework.web.bind.annotation.ResponseBody;
  */
 @Controller
 @Slf4j
-@RequestMapping("/Demo0104Controller004")
+@RequestMapping(value = "/Demo0104Controller004", method = {RequestMethod.GET, RequestMethod.POST})
 public class Demo0104Controller004 {
 
-	@RequestMapping("/showMe")
+	@RequestMapping(value = "/showMe", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String showMe() {
 		log.debug("我是Demo0104Controller004中的showMe方法");
 		return "show me the money";
 	}
 
-	@RequestMapping("/delete")
+	@RequestMapping(value = "/delete", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String delete() {
 		log.debug("我是Demo0104Controller004中的delete方法");
 		return "delete";
 	}
 
-	@RequestMapping("/getParams")
+	@RequestMapping(value = "/getParams", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getParams(String name, String age, String address) {
 		log.debug("我是Demo0104Controller004中的getParams方法");

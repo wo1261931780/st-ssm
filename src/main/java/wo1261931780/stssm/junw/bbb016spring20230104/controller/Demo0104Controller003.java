@@ -3,6 +3,7 @@ package wo1261931780.stssm.junw.bbb016spring20230104.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 
@@ -12,27 +13,27 @@ import org.springframework.web.bind.annotation.ResponseBody;
  */
 @Controller
 @Slf4j
-@RequestMapping("/Demo0104Controller003")
+@RequestMapping(value = "/Demo0104Controller003", method = {RequestMethod.GET, RequestMethod.POST})
 public class Demo0104Controller003 {
 	// 如果一个controller中存在着很多的方法
 	// 那么反复添加路径，会导致访问麻烦，同时不利于我们开发
 	// 这里就使用统一的注解，在上面直接完成添加操作
 
-	@RequestMapping("/showMe")
+	@RequestMapping(value = "/showMe", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String showMe() {
 		log.debug("我是Demo0104Controller003中的showMe方法");
 		return "show me the money";
 	}
 
-	@RequestMapping("/delete")
+	@RequestMapping(value = "/delete", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String delete() {
 		log.debug("我是Demo0104Controller003中的delete方法");
 		return "delete";
 	}
 
-	@RequestMapping("/getParams")
+	@RequestMapping(value = "/getParams", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getParams(String name, String age, String address) {
 		log.debug("我是Demo0104Controller003中的getParams方法");

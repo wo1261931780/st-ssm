@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -15,9 +16,9 @@ import java.util.Date;
  */
 @Controller
 @Slf4j
-@RequestMapping("/Demo0105Controller002")
+@RequestMapping(value = "/Demo0105Controller002", method = {RequestMethod.GET, RequestMethod.POST})
 public class Demo0104Controller007 {
-	@RequestMapping("/getDateParams")
+	@RequestMapping(value = "/getDateParams", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String getDateParams(@RequestParam Date demoDate,
 	                            @DateTimeFormat(pattern = "yyyy-MM-dd") Date demoDate2,

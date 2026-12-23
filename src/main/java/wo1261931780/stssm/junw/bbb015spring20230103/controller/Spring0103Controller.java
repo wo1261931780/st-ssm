@@ -3,6 +3,7 @@ package wo1261931780.stssm.junw.bbb015spring20230103.controller;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 @Slf4j
 public class Spring0103Controller {
-	@RequestMapping("/save")
+	@RequestMapping(value = "/save", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String save() {
 		// 最终一定要返回一个字符串类型的结果
@@ -24,7 +25,7 @@ public class Spring0103Controller {
 		// 直接返回会出现报错，但是出现了上面的打印结果
 	}
 
-	@RequestMapping("/save2")
+	@RequestMapping(value = "/save2", method = {RequestMethod.GET, RequestMethod.POST})
 	@ResponseBody
 	public String save2() {
 		log.debug("我是当前的打印结果2");
