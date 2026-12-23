@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.util.HtmlUtils;
 import wo1261931780.stssm.junw.bbb016spring20230104.domain.Demo0104DomainUser;
 
 import java.util.Arrays;
@@ -37,7 +38,7 @@ public class Demo0104Controller005 {
 		log.debug("我是实体类中获取的对象参数1：" + demo0104DomainUser.getName());
 		log.debug("我是实体类中获取的对象参数2：" + demo0104DomainUser.getAge());
 		log.debug("我是实体类中获取的对象：" + demo0104DomainUser);
-		return demo0104DomainUser.toString();
+		return HtmlUtils.htmlEscape(demo0104DomainUser.toString());
 	}
 
 	@RequestMapping("/getHabits")
